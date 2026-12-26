@@ -20,14 +20,5 @@ Zero-dependency Pi-style coding agent harness starter kit & guide for autonomous
 git clone https://github.com/TheMoonlightLabs/pi-harness-mercer.git
 cd pi-harness-mercer
 npm test
-
-# Run the Builder -> Critic pre-flight gate on any repo
 node bin/pi-harness.mjs critic .
-
-# Surgically patch a file (dry-run first)
-node bin/pi-harness.mjs edit README.md --old "Quickstart" --new "Quick Start" --dry-run
 ```
-
-## License
-
-MIT — see [LICENSE](./LICENSE).
