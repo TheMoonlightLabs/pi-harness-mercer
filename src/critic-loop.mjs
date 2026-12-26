@@ -7,6 +7,8 @@ const STATIC_RULES = [
   { id: "SEC-001", severity: "high", pattern: /\b(api[_-]?key|secret|token|password)\s*===?\s*[a-zA-Z0-9_.'"`-]+/i, message: "Direct string equality on secret/token; use crypto.timingSafeEqual instead." },
   { id: "SEC-002", severity: "high", pattern: /(?:ghp_[A-Za-z0-9]{36}|sk_live_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16})/, message: "Potential hardcoded credential or API secret detected." },
   { id: "SEC-003", severity: "medium", pattern: /\beval\s*\(|new\s+Function\s*\(/, message: "Dynamic code execution (eval / new Function) detected." },
+  { id: "SEC-004", severity: "high", pattern: /\.innerHTML\s*[+]?=\s*`[^`]*\$\{/, message: "DOM XSS risk: .innerHTML assigned with template literal interpolation." },
+  { id: "SEC-006", severity: "medium", pattern: /\bawait\s+(?:request|req)\.(?:text|json)\s*\(\s*\)/, message: "Potential unbounded body read (request.text()/json()); enforce a streaming byte limit." },
   { id: "REL-001", severity: "low", pattern: /\bTODO\b|\bFIXME\b/, message: "Unresolved TODO/FIXME marker left in source file." },
 ];
 
@@ -44,6 +46,15 @@ export function runCriticGate(workspaceDir, options = {}) {
           findings.push({ rule: rule.id, severity: rule.severity, file: rel, line: i + 1, message: rule.message });
         }
       }
+    }
+    if (/\/verify\b/.test(content) && /x402|PAYMENT-SIGNATURE/i.test(content) && !/\/settle\b/.test(content)) {
+      findings.push({
+        rule: "SEC-005",
+        severity: "high",
+        file: rel,
+        line: 1,
+        message: "x402 facilitator /verify detected without /settle (replay/free-ride risk).",
+      });
     }
   }
 

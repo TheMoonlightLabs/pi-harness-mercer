@@ -54,6 +54,21 @@ test("runCriticGate catches timing-unsafe secret checks and passes clean code", 
   assert.equal(runCriticGate(dir).verdict, "PASS");
 });
 
+test("runCriticGate catches DOM XSS (SEC-004), x402 replay (SEC-005), and unbounded body reads (SEC-006)", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "pi-critic-sec-"));
+  fs.writeFileSync(path.join(dir, "ui.mjs"), "el.innerHTML = `<p>${userInput}</p>`;\n");
+  fs.writeFileSync(
+    path.join(dir, "pay.mjs"),
+    "const hdr = req.headers.get('PAYMENT-SIGNATURE'); await fetch(fac + '/verify'); const body = await request.json();\n"
+  );
+  const report = runCriticGate(dir, { failOnMedium: true });
+  assert.equal(report.verdict, "FAIL");
+  const rules = new Set(report.findings.map((f) => f.rule));
+  assert.ok(rules.has("SEC-004"));
+  assert.ok(rules.has("SEC-005"));
+  assert.ok(rules.has("SEC-006"));
+});
+
 test("registerPersonalTool validates syntax and rejects reserved names", () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "pi-reg-"));
   const script = path.join(dir, "my-check.mjs");
