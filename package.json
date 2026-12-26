@@ -4,12 +4,8 @@
   "description": "Zero-dep Pi-style coding agent harness starter kit: surgical edit, DAG checklists, builder->critic gates, self-upgrading tool registry, and mid-work awareness.",
   "type": "module",
   "license": "MIT",
-  "engines": {
-    "node": ">=20.0.0"
-  },
-  "bin": {
-    "pi-harness": "./bin/pi-harness.mjs"
-  },
+  "engines": { "node": ">=20.0.0" },
+  "bin": { "pi-harness": "./bin/pi-harness.mjs" },
   "exports": {
     ".": "./src/index.mjs",
     "./surgical-edit": "./src/surgical-edit.mjs",
@@ -18,27 +14,8 @@
     "./tool-registry": "./src/tool-registry.mjs",
     "./midwork-pulse": "./src/midwork-pulse.mjs"
   },
-  "files": [
-    "bin/",
-    "src/",
-    "SKILL.md",
-    "README.md",
-    "LICENSE"
-  ],
-  "scripts": {
-    "test": "node --test tests/*.test.mjs"
-  },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/TheMoonlightLabs/pi-harness-mercer.git"
-  },
-  "homepage": "https://themoonlightlabs.github.io/pi-harness-mercer/",
-  "keywords": [
-    "coding-agent",
-    "pi-harness",
-    "surgical-edit",
-    "dag-checklist",
-    "critic-loop",
-    "self-upgrading-tools"
-  ]
+  "files": ["bin/", "src/", "SKILL.md", "README.md", "LICENSE"],
+  "scripts": { "test": "node --test tests/*.test.mjs" },
+  "repository": { "type": "git", "url": "https://github.com/TheMoonlightLabs/pi-harness-mercer.git" },
+  "homepage": "https://themoonlightlabs.github.io/pi-harness-mercer/"
 }
